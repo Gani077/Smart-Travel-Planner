@@ -69,7 +69,7 @@ function App() {
               <b>Goa demo</b> · Changes reset when you leave.
             </span>
             <button className="link" onClick={() => logout()}>
-              Sign in for private trips
+              Exit demo
             </button>
           </div>
         )}

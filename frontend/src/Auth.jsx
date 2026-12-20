@@ -135,6 +135,7 @@ export function Credentials({ register, onLogin }) {
 }
 
 export default function Auth({ onLogin, expired, tryDemo }) {
+  const guest = import.meta.env.VITE_GUEST_ONLY === 'true'
   const [busy, setBusy] = useState(false)
   const [error, fail] = useState('')
   async function start() {
@@ -154,15 +155,16 @@ export default function Auth({ onLogin, expired, tryDemo }) {
       <Destination />
       <section className="access">
         <div className="auth-form">
-          <h2>{register ? 'Create your account' : 'Welcome back'}</h2>
+          <h2>{guest ? 'Goa demo' : register ? 'Create your account' : 'Welcome back'}</h2>
           <p>
-            {register ? 'Start planning your first trip.' : 'Sign in to manage your trips and expenses.'}
+            {guest ? 'Explore the planner with sample data. Changes are temporary. Use sample details only.' : register ? 'Start planning your first trip.' : 'Sign in to manage your trips and expenses.'}
           </p>
           {expired && !register && (
             <p role="alert" className="error">
               Your session expired. Please sign in again.
             </p>
           )}
+          {!guest && <>
           <Credentials key={String(register)} register={register} onLogin={onLogin} />
           <div className="switch">
             {register ? 'Already have an account?' : 'New to Smart Travel?'}{' '}
@@ -170,15 +172,16 @@ export default function Auth({ onLogin, expired, tryDemo }) {
               {register ? 'Sign in' : 'Create account'}
             </button>
           </div>
+          </>}
           {!register && (
             <>
-              <div className="divider">or</div>
+              {!guest && <div className="divider">or</div>}
               <button className="secondary w-full" onClick={start} disabled={busy}>
                 <Luggage size={19} />
                 Try the Goa demo
               </button>
               {error && <p className="error" role="alert">{error}</p>}
-              <p className="sub">No sign-in needed. Demo changes are temporary.</p>
+              <p className="sub">{guest ? 'Java Spring Boot · MySQL 8.4' : 'No sign-in needed. Demo changes are temporary.'}</p>
             </>
           )}
         </div>

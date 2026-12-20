@@ -53,7 +53,8 @@ class SecurityConfig {
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
                 .requestMatchers("/", "/index.html", "/assets/**", "/goa.jpg", "/manarola.jpg", "/moraine.jpg", "/mark.svg").permitAll()
-                .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/demo", "/api/health", "/error")
+                .requestMatchers("/api/auth/register", "/api/auth/login").denyAll()
+                .requestMatchers("/api/auth/demo", "/api/health", "/error")
                 .permitAll().anyRequest().authenticated())
             .oauth2ResourceServer(o -> o.jwt(j -> {}).authenticationEntryPoint((req, res, ex) -> {
                 ApiErrors.log.warn("Rejected unauthenticated request");
