@@ -1,12 +1,16 @@
 # Smart Travel Planner and Budget Management System
 
+**[Open Smart Travel Planner](https://smart-travel-planner-sigma-murex.vercel.app/)** · [Render app](https://smart-travel-ganesh.onrender.com/) · [API health](https://smart-travel-ganesh.onrender.com/api/health)
+
+The Vercel frontend calls the Java 21 Spring Boot API on Render Free. Render also serves the same React application directly. Both links share the same TiDB Cloud Starter database. TiDB is MySQL-compatible. Local development uses MySQL 8.4. The first request after 15 minutes idle can take a minute or more.
+
 One organiser plans a trip and records INR bills for named travellers. Each bill keeps its own participants. The app tracks the itinerary, compares five category budgets with actual spending, splits expenses and suggests repayments. The organiser can record a completed payment made elsewhere. The app never moves money.
 
 **Start here** · [Review and demo](PROJECT_REVIEW.md) · [Interview practice](INTERVIEW_PREP.md) · [MySQL DDL](backend/src/main/resources/schema.sql) · [Postman collection](Travel.postman_collection.json)
 
 ## Quick start for the review
 
-This edition runs **React → Java 21 / Spring Boot → MySQL 8.4**. The prior hosted version is separate. Use the local app for the Java demonstration.
+This edition runs **React → Java 21 / Spring Boot → MySQL 8.4**. Your local MySQL records are independent of the hosted database.
 
 1. Download the **offline ZIP** from [Releases](https://github.com/Gani077/Smart-Travel-Planner/releases) and extract the whole folder. You need Java 21 on PATH and MySQL 8.4 running on localhost port 3306.
 2. In MySQL Workbench, run the one-time SQL below. Choose a password for the new planner database user. Leave student_management alone.

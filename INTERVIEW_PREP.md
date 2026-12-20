@@ -72,7 +72,7 @@ The form creates a confirmation UUID when opened. A retry from the same form kee
 Controlled inputs read and update state. The form calls `write` in `Detail.jsx`. After the API succeeds, a revision change makes `useEffect` fetch fresh data. A category filter changes the visible bills, leaving totals calculated from the entire trip.
 
 **20. How would you deploy it?**  
-The reviewed application runs locally on Java 21 and MySQL 8.4. The planned hosted version uses a static Vercel frontend, Docker on Render and an independently verified relational database. The original Vercel site still uses its earlier backend.
+React on Vercel sends HTTPS requests to Java 21 Spring Boot in Docker on Render. Spring Data JPA and Hibernate access TiDB Cloud Starter through MySQL Connector/J with TLS. TiDB is MySQL-compatible. For local development I use native MySQL 8.4. The Render service can sleep after 15 idle minutes.
 
 ### Trace one request
 

@@ -1,6 +1,12 @@
 # Review evidence
 
-This evidence comes from isolated Linux runs using Java 21, MySQL Community 8.4.7 and Chromium. Windows commands are provided for use on a laptop. Windows and hosted Java deployment were not tested here.
+This evidence comes from isolated Linux runs using Java 21, MySQL Community 8.4.7 and Chromium. Windows commands are provided for use on a laptop. The Windows launcher itself has not been tested on Windows.
+
+## Hosted checks
+
+The Render Docker build reported Spring Boot 3.5.16 on Java 21. HTTPS GET /api/health returned 200 with status UP. The Postman collection against the isolated TiDB staging schema passed all 35 assertions across 25 requests. Production uses a separate schema with eight tables and eleven foreign keys. The protected Vercel preview assets were retrieved using the authenticated CLI and tested in Chromium against the live API. The production JavaScript bundle matched the preview byte for byte. A trip created through the preview was visible after signing in at both the Render and public Vercel URLs. The test trip was removed. The Goa demo and chart loaded on both domains. The original Vercel /api/planner endpoint returned 404.
+
+## Local checks
 
 | Check | Result |
 | --- | --- |
