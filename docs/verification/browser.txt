@@ -1,0 +1,50 @@
+HTTP POST http://127.0.0.1:8080/api/auth/register 201
+HTTP GET http://127.0.0.1:8080/api/dashboard 200
+HTTP POST http://127.0.0.1:8080/api/trips 201
+HTTP GET http://127.0.0.1:8080/api/dashboard 200
+SQL Goa getaway	0	0.00	NULL
+HTTP POST http://127.0.0.1:8080/api/auth/login 200
+HTTP GET http://127.0.0.1:8080/api/dashboard 200
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+HTTP POST http://127.0.0.1:8080/api/trips/12/members 201
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+HTTP POST http://127.0.0.1:8080/api/trips/12/members 201
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+HTTP POST http://127.0.0.1:8080/api/trips/12/members 201
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+HTTP POST http://127.0.0.1:8080/api/trips/12/itinerary 201
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+HTTP PUT http://127.0.0.1:8080/api/trips/12/itinerary/13 200
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+HTTP PUT http://127.0.0.1:8080/api/trips/12/budgets 200
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+HTTP POST http://127.0.0.1:8080/api/trips/12/expenses 201
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+HTTP POST http://127.0.0.1:8080/api/trips/12/expenses 201
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+HTTP POST http://127.0.0.1:8080/api/trips/12/expenses 201
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+HTTP POST http://127.0.0.1:8080/api/trips/12/expenses 201
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+SQL Goa getaway	4	8000.00	8000.00
+HTTP POST http://127.0.0.1:8080/api/trips/12/settlements 200
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+HTTP POST http://127.0.0.1:8080/api/trips/12/settlements 200
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+SQL Goa getaway	4	8000.00	8000.00
+Confirmed both on mobile, spent unchanged
+HTTP PUT http://127.0.0.1:8080/api/trips/12/expenses/52 200
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+HTTP DELETE http://127.0.0.1:8080/api/trips/12/expenses/52 204
+HTTP GET http://127.0.0.1:8080/api/trips/12/snapshot 200
+HTTP GET http://127.0.0.1:8080/api/dashboard 200
+HTTP PUT http://127.0.0.1:8080/api/trips/12 200
+HTTP GET http://127.0.0.1:8080/api/dashboard 200
+HTTP DELETE http://127.0.0.1:8080/api/trips/12 204
+HTTP GET http://127.0.0.1:8080/api/dashboard 200
+Category filter, over-budget edit, expense deletion, trip edit and cascade deletion passed
+HTTP POST http://127.0.0.1:8080/api/auth/demo 200
+HTTP GET http://127.0.0.1:8080/api/dashboard 200
+HTTP GET http://127.0.0.1:8080/api/trips/15/snapshot 200
+Guest demo passed

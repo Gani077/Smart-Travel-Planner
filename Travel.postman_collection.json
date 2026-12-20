@@ -1,0 +1,855 @@
+{
+  "info": {
+    "name": "Smart Travel Planner and Budget Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run in order with Collection Runner against a local development server. Creates a unique test account and a Goa trip. Only the trip created by this run is deleted. Runtime variables expire at the end."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Spring health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Spring is up\", () => pm.expect(pm.response.json().status).to.eql(\"UP\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Register temporary account",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Ganesh\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const key=pm.variables.replaceIn('{{$guid}}');",
+              "pm.variables.set('email',key+'@example.test');",
+              "pm.variables.set('password',pm.variables.replaceIn('{{$guid}}'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.variables.set('token',payload.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Goa trip",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Goa\",\n  \"origin\": \"Pune\",\n  \"destination\": \"Goa\",\n  \"startDate\": \"2027-01-10\",\n  \"endDate\": \"2027-01-12\",\n  \"budget\": 10000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const payload=pm.response.json();",
+              "pm.variables.set('trip',payload.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Find organiser",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/members"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.variables.set('g',payload[0].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Add A",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/members",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"A\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const payload=pm.response.json();",
+              "pm.variables.set('a',payload.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Add B",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/members",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"B\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const payload=pm.response.json();",
+              "pm.variables.set('b',payload.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Add C",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/members",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"C\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const payload=pm.response.json();",
+              "pm.variables.set('c',payload.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Allocate budget",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/budgets",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"allocations\": {\n    \"Transport\": 2000,\n    \"Stay\": 4000,\n    \"Food\": 1500,\n    \"Activities\": 500,\n    \"Other\": 2000\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Plan boat ride",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/itinerary",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Boat ride\",\n  \"date\": \"2027-01-11\",\n  \"time\": \"09:00\",\n  \"place\": \"Panjim\",\n  \"estimate\": 500,\n  \"done\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hotel",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/expenses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Hotel\",\n  \"category\": \"Stay\",\n  \"amount\": 4000,\n  \"date\": \"2027-01-10\",\n  \"payerId\": {{g}},\n  \"participantIds\": [\n    {{g}},\n    {{a}},\n    {{b}},\n    {{c}}\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const payload=pm.response.json();",
+              "pm.test('Equal shares',()=>pm.expect(Object.values(payload.shares)).to.eql([1000,1000,1000,1000]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Train",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/expenses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Train\",\n  \"category\": \"Transport\",\n  \"amount\": 2000,\n  \"date\": \"2027-01-10\",\n  \"payerId\": {{a}},\n  \"participantIds\": [\n    {{g}},\n    {{a}},\n    {{b}},\n    {{c}}\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const payload=pm.response.json();",
+              "pm.test('Equal shares',()=>pm.expect(Object.values(payload.shares)).to.eql([500,500,500,500]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lunch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/expenses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Lunch\",\n  \"category\": \"Food\",\n  \"amount\": 1500,\n  \"date\": \"2027-01-10\",\n  \"payerId\": {{b}},\n  \"participantIds\": [\n    {{g}},\n    {{a}},\n    {{b}},\n    {{c}}\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const payload=pm.response.json();",
+              "pm.test('Equal shares',()=>pm.expect(Object.values(payload.shares)).to.eql([375,375,375,375]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Boat ride",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/expenses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Boat ride\",\n  \"category\": \"Activities\",\n  \"amount\": 500,\n  \"date\": \"2027-01-10\",\n  \"payerId\": {{c}},\n  \"participantIds\": [\n    {{g}},\n    {{a}},\n    {{b}},\n    {{c}}\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const payload=pm.response.json();",
+              "pm.test('Equal shares',()=>pm.expect(Object.values(payload.shares)).to.eql([125,125,125,125]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject duplicates",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/expenses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Lunch\",\n  \"category\": \"Food\",\n  \"date\": \"2027-01-10\",\n  \"amount\": 600,\n  \"payerId\": {{g}},\n  \"participantIds\": [\n    {{b}},\n    {{b}}\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check spending",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/budgets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('Budget',()=>pm.expect(payload).to.include({spent:8000,remaining:2000,usage:80}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read trip snapshot",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/snapshot"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Snapshot total\", () => pm.expect(pm.response.json().budget.spent).to.eql(8000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check balances",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/balances"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('Transfers',()=>pm.expect(payload.suggestions.map(s=>s.amount)).to.eql([500,1500]));",
+              "pm.variables.set('key',pm.variables.replaceIn('{{$guid}}'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Record B",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/settlements",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"senderId\": {{b}},\n  \"receiverId\": {{g}},\n  \"amount\": 500,\n  \"confirmationId\": \"{{key}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.variables.set('receipt',payload.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Retry B",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/settlements",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"senderId\": {{b}},\n  \"receiverId\": {{g}},\n  \"amount\": 500,\n  \"confirmationId\": \"{{key}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('Same receipt',()=>pm.expect(payload.id).to.equal(Number(pm.variables.get('receipt'))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Only C remains",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/balances"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('C owes 1500',()=>pm.expect(payload.suggestions.map(s=>s.amount)).to.eql([1500]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Record C",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/settlements",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"senderId\": {{c}},\n  \"receiverId\": {{g}},\n  \"amount\": 1500,\n  \"confirmationId\": \"{{$guid}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Settled",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/balances"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('All settled',()=>pm.expect(payload.members.map(m=>m.net)).to.eql([0,0,0,0]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unchanged cost",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}/budgets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('Still 8000',()=>pm.expect(payload.spent).to.equal(8000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete this run\u2019s trip",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{trip}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

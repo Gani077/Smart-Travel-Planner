@@ -1,0 +1,87 @@
+→ Spring health
+  GET http://127.0.0.1:8080/api/health [200 OK, 438B, 153ms]
+  ✓  Spring is up
+→ Register temporary account
+  POST http://127.0.0.1:8080/api/auth/register [201 Created, 639B, 1247ms]
+  ✓  HTTP 201
+→ Sign in
+  POST http://127.0.0.1:8080/api/auth/login [200 OK, 634B, 280ms]
+  ✓  HTTP 200
+→ Create Goa trip
+  POST http://127.0.0.1:8080/api/trips [201 Created, 583B, 184ms]
+  ✓  HTTP 201
+→ Find organiser
+  GET http://127.0.0.1:8080/api/trips/11/members [200 OK, 467B, 109ms]
+  ✓  HTTP 200
+→ Add A
+  POST http://127.0.0.1:8080/api/trips/11/members [201 Created, 466B, 165ms]
+  ✓  HTTP 201
+→ Add B
+  POST http://127.0.0.1:8080/api/trips/11/members [201 Created, 466B, 115ms]
+  ✓  HTTP 201
+→ Add C
+  POST http://127.0.0.1:8080/api/trips/11/members [201 Created, 466B, 66ms]
+  ✓  HTTP 201
+→ Allocate budget
+  PUT http://127.0.0.1:8080/api/trips/11/budgets [200 OK, 762B, 179ms]
+  ✓  HTTP 200
+→ Plan boat ride
+  POST http://127.0.0.1:8080/api/trips/11/itinerary [201 Created, 540B, 138ms]
+  ✓  HTTP 201
+→ Hotel
+  POST http://127.0.0.1:8080/api/trips/11/expenses [201 Created, 593B, 242ms]
+  ✓  HTTP 201
+  ✓  Equal shares
+→ Train
+  POST http://127.0.0.1:8080/api/trips/11/expenses [201 Created, 594B, 93ms]
+  ✓  HTTP 201
+  ✓  Equal shares
+→ Lunch
+  POST http://127.0.0.1:8080/api/trips/11/expenses [201 Created, 589B, 45ms]
+  ✓  HTTP 201
+  ✓  Equal shares
+→ Boat ride
+  POST http://127.0.0.1:8080/api/trips/11/expenses [201 Created, 598B, 48ms]
+  ✓  HTTP 201
+  ✓  Equal shares
+→ Reject duplicates
+  POST http://127.0.0.1:8080/api/trips/11/expenses [400 Bad Request, 548B, 68ms]
+  ✓  HTTP 400
+→ Check spending
+  GET http://127.0.0.1:8080/api/trips/11/budgets [200 OK, 806B, 33ms]
+  ✓  HTTP 200
+  ✓  Budget
+→ Read trip snapshot
+  GET http://127.0.0.1:8080/api/trips/11/snapshot [200 OK, 2.37kB, 251ms]
+  ✓  Snapshot total
+→ Check balances
+  GET http://127.0.0.1:8080/api/trips/11/balances [200 OK, 790B, 41ms]
+  ✓  HTTP 200
+  ✓  Transfers
+→ Record B
+  POST http://127.0.0.1:8080/api/trips/11/settlements [200 OK, 577B, 213ms]
+  ✓  HTTP 200
+→ Retry B
+  POST http://127.0.0.1:8080/api/trips/11/settlements [200 OK, 577B, 102ms]
+  ✓  HTTP 200
+  ✓  Same receipt
+→ Only C remains
+  GET http://127.0.0.1:8080/api/trips/11/balances [200 OK, 739B, 117ms]
+  ✓  HTTP 200
+  ✓  C owes 1500
+→ Record C
+  POST http://127.0.0.1:8080/api/trips/11/settlements [200 OK, 578B, 107ms]
+  ✓  HTTP 200
+→ Settled
+  GET http://127.0.0.1:8080/api/trips/11/balances [200 OK, 684B, 177ms]
+  ✓  HTTP 200
+  ✓  All settled
+→ Unchanged cost
+  GET http://127.0.0.1:8080/api/trips/11/budgets [200 OK, 806B, 63ms]
+  ✓  HTTP 200
+  ✓  Still 8000
+→ Delete this run’s trip
+  DELETE http://127.0.0.1:8080/api/trips/11 [204 No Content, 371B, 109ms]
+  ✓  HTTP 204
+│                requests │                  25 │                  0 │
+│              assertions │                  35 │                  0 │

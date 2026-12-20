@@ -1,0 +1,12 @@
+1366-dashboard.png (1366, 845) (1366, 845) None 0.0
+1366-expenses.png (1366, 1241) (1366, 1241) None 0.0
+1366-form.png (1366, 845) (1366, 845) None 0.0
+1366-login.png (1366, 845) (1366, 845) None 0.0
+1366-plan.png (1366, 1448) (1366, 1448) None 0.0
+1366-register.png (1366, 845) (1366, 845) None 0.0
+375-dashboard.png (375, 812) (375, 812) None 0.0
+375-expenses.png (375, 1881) (375, 1881) None 0.0
+375-form.png (375, 812) (375, 812) None 0.0
+375-login.png (375, 892) (375, 892) None 0.0
+375-plan.png (375, 1670) (375, 1670) None 0.0
+375-register.png (375, 945) (375, 945) None 0.0

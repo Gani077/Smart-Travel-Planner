@@ -1,0 +1,23 @@
+VERSION()
+8.4.7
+Tables_in_travel_planner
+budget_categories
+expense_shares
+expenses
+itineraries
+settlements
+trip_members
+trips
+users
+TABLE_NAME	COLUMN_NAME	REFERENCED_TABLE_NAME
+budget_categories	trip_id	trips
+expense_shares	expense_id	expenses
+expense_shares	member_id	trip_members
+expenses	trip_id	trips
+expenses	payer_id	trip_members
+itineraries	trip_id	trips
+settlements	trip_id	trips
+settlements	sender_id	trip_members
+settlements	receiver_id	trip_members
+trip_members	trip_id	trips
+trips	owner_id	users

@@ -1,0 +1,14 @@
+2026-12-20T17:39:49.376Z  INFO 6717 --- [           main] in.travel.planner.PlannerApplication     : Starting PlannerApplication v1.0.0 using Java 21.0.13
+2026-12-20T17:39:50.704Z  INFO 6717 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 82 ms. Found 8 JPA repository interfaces.
+	Database version: 8.4.7
+2026-12-20T17:39:56.591Z  INFO 6717 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-20T17:39:56.615Z  INFO 6717 --- [           main] in.travel.planner.PlannerApplication     : Started PlannerApplication in 7.827 seconds (process running for 8.43)
+2026-12-20T17:40:03.963Z  INFO 6717 --- [0.1-8080-exec-7] in.travel.planner.TripService            : Saved trip id=12
+2026-12-20T17:40:08.926Z  INFO 6717 --- [.1-8080-exec-10] in.travel.planner.FinanceService         : Saved expense trip=12 id=49
+2026-12-20T17:40:09.296Z  INFO 6717 --- [0.1-8080-exec-1] in.travel.planner.FinanceService         : Saved expense trip=12 id=50
+2026-12-20T17:40:09.549Z  INFO 6717 --- [0.1-8080-exec-5] in.travel.planner.FinanceService         : Saved expense trip=12 id=51
+2026-12-20T17:40:09.904Z  INFO 6717 --- [.1-8080-exec-10] in.travel.planner.FinanceService         : Saved expense trip=12 id=52
+2026-12-20T17:40:13.010Z  INFO 6717 --- [0.1-8080-exec-5] in.travel.planner.FinanceService         : Recorded repayment trip=12 id=9
+2026-12-20T17:40:13.270Z  INFO 6717 --- [0.1-8080-exec-4] in.travel.planner.FinanceService         : Recorded repayment trip=12 id=10
+2026-12-20T17:40:13.622Z  INFO 6717 --- [0.1-8080-exec-6] in.travel.planner.FinanceService         : Saved expense trip=12 id=52
+2026-12-20T17:40:14.406Z  INFO 6717 --- [0.1-8080-exec-8] in.travel.planner.TripService            : Saved trip id=12
