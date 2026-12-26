@@ -12,7 +12,7 @@ One organiser plans a trip and records INR bills for named travellers. Each bill
 
 This edition runs **React → Java 21 / Spring Boot → MySQL 8.4**. Your local MySQL records are independent of the hosted database.
 
-1. Download the **offline ZIP** from [Releases](https://github.com/Gani077/Smart-Travel-Planner/releases) and extract the whole folder. You need Java 21 on PATH and MySQL 8.4 running on localhost port 3306.
+1. Download the **offline ZIP** from [Releases](https://github.com/svs-ganesh/Smart-Travel-Planner/releases) and extract the whole folder. You need Java 21 on PATH and MySQL 8.4 running on localhost port 3306.
 2. In MySQL Workbench, run the one-time SQL below. Choose a password for the new planner database user. Leave student_management alone.
 3. Double-click **start-windows.cmd** in the extracted folder. Enter the planner database password when requested. Keep the terminal open. After "Started PlannerApplication" open http://127.0.0.1:8080 and select **Try the Goa demo**. Stop with Ctrl+C.
 4. For a permanent trip, exit the demo and create a local account. After refreshing, sign in again to see saved trips. The offline package contains no user data.
